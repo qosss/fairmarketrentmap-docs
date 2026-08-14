@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Market Rent Map — Developer Docs</title>
+<meta name="description" content="Embed HUD Fair Market Rent data on your own site. Documentation for the free Fair Market Rent Map widget, the keyless embed API, and the Pro API.">
+<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="./">Fair Market Rent Map <span>Docs</span></a>
+    <nav class="top">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="widget.html">Widget</a>
+      <a href="embed-api.html">Embed API</a>
+      <a href="pro-api.html">Pro API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Put Fair Market Rent data on your site</h1>
+  <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a> — HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code, available as a drop-in widget or a JSON API.</p>
+
+  <p>Fair Market Rents (FMRs) are the rent standards HUD publishes each fiscal year. They drive Section&nbsp;8 / Housing Choice Voucher payment standards, and they're a useful market baseline for landlords, property managers, and housing researchers. Fair Market Rent Map serves this data ZIP-by-ZIP — you can explore it on the <a href="https://fairmarketrentmap.com/map">interactive FMR map</a>, or pull it into your own site with the tools documented here.</p>
+
+  <h2>Three ways to integrate</h2>
+  <div class="cards">
+    <div class="card">
+      <h3><a href="widget.html">Embed widget</a> <span class="badge free">Free</span></h3>
+      <p>One copy-paste snippet renders a rent table for any ZIP code. No API key, no sign-up, no build step.</p>
+    </div>
+    <div class="card">
+      <h3><a href="embed-api.html">Embed API</a> <span class="badge free">Free</span></h3>
+      <p>Keyless JSON endpoint with open CORS. Base FMR rates by bedroom count for any ZIP.</p>
+    </div>
+    <div class="card">
+      <h3><a href="pro-api.html">Pro API</a> <span class="badge pro">API key</span></h3>
+      <p>Everything in the embed API plus 90% and 110% payment standards, for Pro subscribers.</p>
+    </div>
+  </div>
+
+  <h2>Quick start: the widget</h2>
+  <p>Paste this anywhere in your page's HTML, swap in your ZIP code, and you're done:</p>
+<pre><code>&lt;div data-fmr-widget data-zip="35004" data-theme="light"&gt;
+  &lt;a href="https://fairmarketrentmap.com/zip/35004"&gt;Fair Market Rents for ZIP 35004 — Fair Market Rent Map&lt;/a&gt;
+&lt;/div&gt;
+&lt;script src="https://fairmarketrentmap.com/widget.js" async&gt;&lt;/script&gt;</code></pre>
+  <p>Prefer to click instead of type? The <a href="https://fairmarketrentmap.com/widget">widget configurator</a> generates the snippet for any ZIP and theme.</p>
+
+  <h3>Live demo</h3>
+  <p>This is the real widget, running on this page against the production API:</p>
+  <div class="demo">
+    <div class="demo-label">Live embed — ZIP 35004</div>
+    <div data-fmr-widget data-zip="35004" data-theme="light">
+      <a href="https://fairmarketrentmap.com/zip/35004">Fair Market Rents for ZIP 35004 — Fair Market Rent Map</a>
+    </div>
+  </div>
+
+  <h2>Quick start: the API</h2>
+<pre><code>curl "https://fairmarketrentmap.com/api/embed/fmr?zip=35004"</code></pre>
+  <p>Returns current-fiscal-year rents for Studio through 4-bedroom units as JSON, with open CORS so you can call it straight from the browser. See the <a href="embed-api.html">embed API reference</a> for the full response shape, or the <a href="pro-api.html">Pro API reference</a> if you also need payment standards.</p>
+
+  <h2>Data source and freshness</h2>
+  <p>All figures come from HUD's published Fair Market Rents and Small Area Fair Market Rents for the current fiscal year. HUD typically revises figures in April; Fair Market Rent Map re-ingests on publication, so the widget and APIs always serve what's current. Each ZIP has a full detail page — for example <a href="https://fairmarketrentmap.com/zip/35004">ZIP 35004</a> — with payment standards, history, and area context.</p>
+
+  <h2>Attribution</h2>
+  <p>The widget includes one visible credit link back to Fair Market Rent Map — keeping it is the only thing asked in return for free use. API responses include an <code>attribution</code> object with a ready-made source URL; if you display the data, please link back.</p>
+</main>
+
+<footer class="site">
+  <div class="site-inner">
+    Data: HUD Fair Market Rents, served by <a href="https://fairmarketrentmap.com">fairmarketrentmap.com</a> · <a href="https://github.com/qosss/fairmarketrentmap-docs">Docs source on GitHub</a>
+  </div>
+</footer>
+
+<script src="https://fairmarketrentmap.com/widget.js" async></script>
+</body>
+</html>

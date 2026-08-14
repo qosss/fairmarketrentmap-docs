@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro API Reference — Fair Market Rent Map Docs</title>
+<meta name="description" content="Reference for the Fair Market Rent Map Pro API: API key authentication, FMR rates with 90% and 110% payment standards, errors, rate limits, and code examples.">
+<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/pro-api.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="./">Fair Market Rent Map <span>Docs</span></a>
+    <nav class="top">
+      <a href="./">Overview</a>
+      <a href="widget.html">Widget</a>
+      <a href="embed-api.html">Embed API</a>
+      <a href="pro-api.html" aria-current="page">Pro API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Pro API <span class="badge pro">API key</span></h1>
+  <p class="lead">The keyed API for Pro subscribers. Same FMR data as the free <a href="embed-api.html">embed API</a>, plus the 90% and 110% payment-standard figures for every bedroom count.</p>
+
+<pre><code>GET https://fairmarketrentmap.com/api/public/fmr?zip={zip}
+x-api-key: fmr_…</code></pre>
+
+  <h2>Authentication</h2>
+  <p>Pass your API key in the <code>x-api-key</code> request header. Keys look like <code>fmr_</code> followed by 32 hex characters and are tied to an active Pro subscription.</p>
+  <ul>
+    <li>Create and manage keys (up to five) from your account settings on <a href="https://fairmarketrentmap.com/map">fairmarketrentmap.com</a> — a Pro subscription is required.</li>
+    <li>Keys stop working when the subscription lapses; requests then return <code>403</code>.</li>
+    <li>Treat keys as secrets: call the API from your server, not from public browser code, so your key isn't exposed. (If you only need base rates client-side, the keyless <a href="embed-api.html">embed API</a> covers that.)</li>
+  </ul>
+
+  <h2>Request</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>zip</code></td><td>query</td><td>Yes</td><td>A 5-digit U.S. ZIP code, e.g. <code>35004</code>.</td></tr>
+      <tr><td><code>x-api-key</code></td><td>header</td><td>Yes</td><td>Your Pro API key.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Response</h2>
+<pre><code>{
+  "zipCode": "35004",
+  "city": "Moody",
+  "state": "AL",
+  "hudAreaName": "Birmingham-Hoover, AL HUD Metro FMR Area",
+  "fiscalYear": 2026,
+  "rates": [
+    { "bedrooms": 0, "label": "Studio",    "base": 1230, "payment90pct": 1107, "payment110pct": 1353 },
+    { "bedrooms": 1, "label": "1 Bedroom", "base": 1390, "payment90pct": 1251, "payment110pct": 1529 },
+    { "bedrooms": 2, "label": "2 Bedroom", "base": 1520, "payment90pct": 1368, "payment110pct": 1672 },
+    { "bedrooms": 3, "label": "3 Bedroom", "base": 1900, "payment90pct": 1710, "payment110pct": 2090 },
+    { "bedrooms": 4, "label": "4 Bedroom", "base": 2160, "payment90pct": 1944, "payment110pct": 2376 }
+  ],
+  "attribution": {
+    "source": "HUD Small Area Fair Market Rents",
+    "url": "https://fairmarketrentmap.com/zip/35004"
+  }
+}</code></pre>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>zipCode</code></td><td>string</td><td>The requested ZIP code.</td></tr>
+      <tr><td><code>city</code>, <code>state</code></td><td>string</td><td>Primary city and two-letter state for the ZIP.</td></tr>
+      <tr><td><code>hudAreaName</code></td><td>string</td><td>The HUD FMR area the ZIP belongs to.</td></tr>
+      <tr><td><code>fiscalYear</code></td><td>number</td><td>HUD fiscal year the figures apply to.</td></tr>
+      <tr><td><code>rates[].base</code></td><td>number</td><td>Monthly Fair Market Rent in whole U.S. dollars.</td></tr>
+      <tr><td><code>rates[].payment90pct</code> / <code>payment110pct</code></td><td>number</td><td>90% and 110% of the FMR — the "basic range" within which public housing authorities typically set Housing Choice Voucher payment standards.</td></tr>
+      <tr><td><code>attribution</code></td><td>object</td><td>Data source name and a canonical link for the ZIP.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Errors</h2>
+  <p>Errors are JSON: <code>{ "error": "…" }</code>.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Status</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><code>401</code></td><td>No <code>x-api-key</code> header.</td></tr>
+      <tr><td><code>403</code></td><td>Key is invalid, revoked, or the Pro subscription has expired.</td></tr>
+      <tr><td><code>400</code></td><td><code>zip</code> missing or not 5 digits.</td></tr>
+      <tr><td><code>404</code></td><td>ZIP not in the current HUD dataset.</td></tr>
+      <tr><td><code>429</code></td><td>Rate limit exceeded. Includes a <code>Retry-After</code> header (seconds).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Rate limits and caching</h2>
+  <ul>
+    <li><strong>Rate limit:</strong> 100 requests per minute per IP address. On <code>429</code>, back off for the number of seconds in the <code>Retry-After</code> header.</li>
+    <li><strong>Caching:</strong> successful responses carry <code>Cache-Control: public, max-age=86400</code>. FMR data changes at most a few times a year (annual publication plus HUD's spring revisions), so caching lookups for a day on your side is safe and recommended for bulk workloads.</li>
+  </ul>
+
+  <h2>Examples</h2>
+
+  <h3>cURL</h3>
+<pre><code>curl -H "x-api-key: fmr_YOUR_KEY_HERE" \
+  "https://fairmarketrentmap.com/api/public/fmr?zip=35004"</code></pre>
+
+  <h3>JavaScript (server-side)</h3>
+<pre><code>const res = await fetch("https://fairmarketrentmap.com/api/public/fmr?zip=35004", {
+  headers: { "x-api-key": process.env.FMR_API_KEY },
+});
+if (!res.ok) throw new Error(`FMR lookup failed: ${res.status}`);
+const data = await res.json();
+
+const twoBr = data.rates.find(r =&gt; r.bedrooms === 2);
+console.log(
+  `2BR FMR: $${twoBr.base} ` +
+  `(payment standard range $${twoBr.payment90pct}–$${twoBr.payment110pct})`
+);</code></pre>
+
+  <h3>Python</h3>
+<pre><code>import os
+import requests
+
+res = requests.get(
+    "https://fairmarketrentmap.com/api/public/fmr",
+    params={"zip": "35004"},
+    headers={"x-api-key": os.environ["FMR_API_KEY"]},
+    timeout=10,
+)
+res.raise_for_status()
+data = res.json()
+
+for rate in data["rates"]:
+    print(f"{rate['label']}: ${rate['base']} "
+          f"(90% ${rate['payment90pct']} / 110% ${rate['payment110pct']})")</code></pre>
+
+  <h2>Free vs. Pro at a glance</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th></th><th><a href="embed-api.html">Embed API</a></th><th>Pro API</th></tr></thead>
+    <tbody>
+      <tr><td>Endpoint</td><td><code>/api/embed/fmr</code></td><td><code>/api/public/fmr</code></td></tr>
+      <tr><td>Auth</td><td>None</td><td><code>x-api-key</code> header</td></tr>
+      <tr><td>Base FMR by bedroom</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>90% / 110% payment standards</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Intended use</td><td>Widgets, client-side lookups</td><td>Server-side integrations, tools, analysis</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>More on the on-site reference: <a href="https://fairmarketrentmap.com/api-docs">fairmarketrentmap.com/api-docs</a>.</p>
+</main>
+
+<footer class="site">
+  <div class="site-inner">
+    Data: HUD Fair Market Rents, served by <a href="https://fairmarketrentmap.com">fairmarketrentmap.com</a> · <a href="https://github.com/qosss/fairmarketrentmap-docs">Docs source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>

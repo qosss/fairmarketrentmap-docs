@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed API Reference — Fair Market Rent Map Docs</title>
+<meta name="description" content="Reference for the free, keyless Fair Market Rent embed API: request format, JSON response shape, errors, CORS, caching, and rate limits.">
+<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/embed-api.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="./">Fair Market Rent Map <span>Docs</span></a>
+    <nav class="top">
+      <a href="./">Overview</a>
+      <a href="widget.html">Widget</a>
+      <a href="embed-api.html" aria-current="page">Embed API</a>
+      <a href="pro-api.html">Pro API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Embed API <span class="badge free">Free</span></h1>
+  <p class="lead">A keyless JSON endpoint returning current-fiscal-year Fair Market Rents for any U.S. ZIP code. It's the same endpoint the <a href="widget.html">embed widget</a> uses — you're welcome to call it directly and render your own UI.</p>
+
+<pre><code>GET https://fairmarketrentmap.com/api/embed/fmr?zip={zip}</code></pre>
+
+  <p>No authentication, no sign-up. CORS is open (<code>Access-Control-Allow-Origin: *</code>), so browser-side <code>fetch</code> works from any origin.</p>
+
+  <h2>Request</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Parameter</th><th>In</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>zip</code></td><td>query</td><td>Yes</td><td>A 5-digit U.S. ZIP code, e.g. <code>35004</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Response</h2>
+<pre><code>{
+  "zipCode": "35004",
+  "city": "Moody",
+  "state": "AL",
+  "hudAreaName": "Birmingham-Hoover, AL HUD Metro FMR Area",
+  "fiscalYear": 2026,
+  "rates": [
+    { "bedrooms": 0, "label": "Studio",    "base": 1230 },
+    { "bedrooms": 1, "label": "1 Bedroom", "base": 1390 },
+    { "bedrooms": 2, "label": "2 Bedroom", "base": 1520 },
+    { "bedrooms": 3, "label": "3 Bedroom", "base": 1900 },
+    { "bedrooms": 4, "label": "4 Bedroom", "base": 2160 }
+  ],
+  "attribution": {
+    "source": "HUD Small Area Fair Market Rents",
+    "url": "https://fairmarketrentmap.com/zip/35004"
+  }
+}</code></pre>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>zipCode</code></td><td>string</td><td>The requested ZIP code.</td></tr>
+      <tr><td><code>city</code>, <code>state</code></td><td>string</td><td>Primary city and two-letter state for the ZIP.</td></tr>
+      <tr><td><code>hudAreaName</code></td><td>string</td><td>The HUD FMR area the ZIP belongs to.</td></tr>
+      <tr><td><code>fiscalYear</code></td><td>number</td><td>HUD fiscal year the figures apply to.</td></tr>
+      <tr><td><code>rates</code></td><td>array</td><td>Always five entries, <code>bedrooms</code> 0–4 (Studio through 4&nbsp;Bedroom). <code>base</code> is the monthly Fair Market Rent in whole U.S. dollars.</td></tr>
+      <tr><td><code>attribution</code></td><td>object</td><td>Data source name and a canonical link for the ZIP — please use it if you display the data.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">This endpoint returns base FMR rates only. If you need the 90% and 110% payment-standard figures (the range PHAs may set voucher payment standards within), use the <a href="pro-api.html">Pro API</a> — or point readers at the ZIP's page, e.g. <a href="https://fairmarketrentmap.com/zip/35004">fairmarketrentmap.com/zip/35004</a>, which shows them free.</div>
+
+  <h2>Errors</h2>
+  <p>Errors are JSON: <code>{ "error": "…" }</code>.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Status</th><th>When</th><th>Message</th></tr></thead>
+    <tbody>
+      <tr><td><code>400</code></td><td><code>zip</code> missing or not 5 digits</td><td><code>Invalid or missing zip parameter. Must be a 5-digit ZIP code.</code></td></tr>
+      <tr><td><code>404</code></td><td>ZIP not in the current HUD dataset</td><td><code>No FMR data found for ZIP code {zip}.</code></td></tr>
+      <tr><td><code>429</code></td><td>Rate limit exceeded</td><td><code>Rate limit exceeded. Try again later.</code> Includes a <code>Retry-After</code> header (seconds).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Rate limits and caching</h2>
+  <ul>
+    <li><strong>Rate limit:</strong> 100 requests per minute per IP address. For the widget use case (one fetch per page view, per visitor) this is effectively unlimited.</li>
+    <li><strong>Caching:</strong> successful responses are served with <code>Cache-Control: public, max-age=3600</code> plus a long <code>stale-while-revalidate</code> window, so browsers re-fetch at most hourly. Cache friendly-clients (and bulk consumers) should honor these headers.</li>
+    <li><strong>Freshness:</strong> figures update when HUD publishes a new fiscal year and again at HUD's spring revisions. Don't hard-code values — the API always reflects the current dataset.</li>
+  </ul>
+
+  <h2>Examples</h2>
+
+  <h3>cURL</h3>
+<pre><code>curl "https://fairmarketrentmap.com/api/embed/fmr?zip=35004"</code></pre>
+
+  <h3>JavaScript (browser or Node)</h3>
+<pre><code>const res = await fetch("https://fairmarketrentmap.com/api/embed/fmr?zip=35004");
+if (!res.ok) throw new Error(`FMR lookup failed: ${res.status}`);
+const data = await res.json();
+
+const twoBr = data.rates.find(r =&gt; r.bedrooms === 2);
+console.log(`FY${data.fiscalYear} 2BR FMR for ${data.city}, ${data.state}: $${twoBr.base}`);</code></pre>
+
+  <h3>Python</h3>
+<pre><code>import requests
+
+res = requests.get(
+    "https://fairmarketrentmap.com/api/embed/fmr",
+    params={"zip": "35004"},
+    timeout=10,
+)
+res.raise_for_status()
+data = res.json()
+
+two_br = next(r for r in data["rates"] if r["bedrooms"] == 2)
+print(f"FY{data['fiscalYear']} 2BR FMR for {data['city']}, {data['state']}: ${two_br['base']}")</code></pre>
+
+  <h2>Attribution</h2>
+  <p>The response's <code>attribution.url</code> links to the ZIP's page on Fair Market Rent Map. If you display this data publicly, please include that link — it's how the free endpoint stays free.</p>
+</main>
+
+<footer class="site">
+  <div class="site-inner">
+    Data: HUD Fair Market Rents, served by <a href="https://fairmarketrentmap.com">fairmarketrentmap.com</a> · <a href="https://github.com/qosss/fairmarketrentmap-docs">Docs source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
