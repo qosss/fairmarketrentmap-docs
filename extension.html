@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome Extension — Fair Market Rent Map Docs</title>
+<meta name="description" content="The Fair Market Rent Map Chrome extension shows HUD Fair Market Rents, safety scores, and rental yield when you hover any ZIP code on any website. Setup, features, and privacy.">
+<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/extension.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="./">Fair Market Rent Map <span>Docs</span></a>
+    <nav class="top">
+      <a href="./">Overview</a>
+      <a href="widget.html">Widget</a>
+      <a href="embed-api.html">Embed API</a>
+      <a href="pro-api.html">Pro API</a>
+      <a href="extension.html" aria-current="page">Extension</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Chrome extension <span class="badge pro">Pro</span></h1>
+  <p class="lead">Fair Market Rents on any website. With the extension installed, hovering any ZIP code — on a listing site, in a county PDF portal, in an email — shows current HUD Fair Market Rents in a hover card. Major city names written as "City, ST" work too.</p>
+
+  <div class="note">The extension is finishing Chrome Web Store review. The install button will appear on <a href="https://fairmarketrentmap.com/extension">fairmarketrentmap.com/extension</a> as soon as the listing is live.</div>
+
+  <h2>What the hover card shows</h2>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Section</th><th>Contents</th><th>Requires</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Fair Market Rents</strong></td>
+        <td>Current-year HUD SAFMR for the ZIP, Studio through 4&nbsp;Bedroom.</td>
+        <td>Pro</td>
+      </tr>
+      <tr>
+        <td><strong>Safety</strong></td>
+        <td>Crime score and letter grade with a national comparison. County-level estimate.</td>
+        <td>Pro</td>
+      </tr>
+      <tr>
+        <td><strong>Rental yield</strong></td>
+        <td>Gross yield computed from the 2BR FMR against the area's median home value.</td>
+        <td>Landlord&nbsp;Pro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Set up in three steps</h2>
+  <ol>
+    <li>Install the extension from the Chrome Web Store (listing coming soon — watch <a href="https://fairmarketrentmap.com/extension">the extension page</a>).</li>
+    <li>Click the extension icon and choose <strong>Connect</strong>, then sign in to your Pro account on fairmarketrentmap.com if you aren't already signed in.</li>
+    <li>Hover any ZIP code or major city name, on any site.</li>
+  </ol>
+
+  <h2>Pro required</h2>
+  <p>The extension is part of <a href="https://fairmarketrentmap.com/map">Fair Market Rent Map Pro</a> and stays completely inactive until you connect a Pro account — it detects nothing and sends nothing while disconnected. The yield section additionally requires Landlord Pro, matching the map's yield layer.</p>
+
+  <h2>How it connects</h2>
+  <p>There's no API key to copy. Connecting from the extension popup opens fairmarketrentmap.com, which hands the extension its own access credential tied to your account. Two things follow from that design:</p>
+  <ul>
+    <li>You can revoke access at any time by removing the "Chrome Extension" key from your account page — the extension stops working immediately.</li>
+    <li>The extension's data endpoints are <strong>not a public API</strong>. They only serve the extension itself; for programmatic access to FMR data use the <a href="embed-api.html">embed API</a> (free) or the <a href="pro-api.html">Pro API</a>.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>The extension talks only to fairmarketrentmap.com. ZIP codes found on a page are sent there to fetch rent data, and nothing else leaves your browser — no page content, no URLs, no browsing history. Detection happens locally against a bundled index of valid ZIP codes, so pages full of non-ZIP numbers trigger no requests at all.</p>
+
+  <h2>Data notes</h2>
+  <ul>
+    <li>Figures come from the same dataset as the site and APIs: HUD Fair Market Rents and Small Area FMRs for the current fiscal year.</li>
+    <li>Safety figures are county-resolution estimates — a ZIP inherits its county's score.</li>
+    <li>Each hover card links to the ZIP's full page (e.g. <a href="https://fairmarketrentmap.com/zip/35004">fairmarketrentmap.com/zip/35004</a>) for payment standards, history, and area context.</li>
+  </ul>
+</main>
+
+<footer class="site">
+  <div class="site-inner">
+    Data: HUD Fair Market Rents, served by <a href="https://fairmarketrentmap.com">fairmarketrentmap.com</a> · <a href="https://github.com/qosss/fairmarketrentmap-docs">Docs source on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
