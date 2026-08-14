@@ -2,104 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embed Widget Guide — Fair Market Rent Map Docs</title>
-<meta name="description" content="How to embed the free Fair Market Rent widget on any website: the snippet, data attributes, light and dark themes, fallback behavior, and styling notes.">
-<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/widget.html">
-<link rel="stylesheet" href="style.css">
+<title>Fair Market Rent Map — Developer Docs</title>
+<meta http-equiv="refresh" content="0; url=./#widget">
+<link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/">
+<meta name="robots" content="noindex">
+<script>location.replace('./#widget')</script>
 </head>
 <body>
-
-<header class="site">
-  <div class="site-inner">
-    <a class="brand" href="./">Fair Market Rent <em>Map</em><span class="docs-tag">Docs</span></a>
-    <nav class="top">
-      <a href="./">Overview</a>
-      <a href="widget.html" aria-current="page">Widget</a>
-      <a href="embed-api.html">Embed API</a>
-      <a href="pro-api.html">Pro API</a>
-      <a href="extension.html">Extension</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <h1>Embed widget <span class="badge free">Free</span></h1>
-  <p class="lead">A drop-in card showing current-year Fair Market Rents for one ZIP code. No API key, no sign-up, no dependencies — one <code>&lt;div&gt;</code> and one <code>&lt;script&gt;</code> tag.</p>
-
-  <h2>The snippet</h2>
-<pre><code>&lt;div data-fmr-widget data-zip="35004" data-theme="light"&gt;
-  &lt;a href="https://fairmarketrentmap.com/zip/35004"&gt;Fair Market Rents for ZIP 35004 — Fair Market Rent Map&lt;/a&gt;
-&lt;/div&gt;
-&lt;script src="https://fairmarketrentmap.com/widget.js" async&gt;&lt;/script&gt;</code></pre>
-  <p>Change <code>data-zip</code> to any 5-digit U.S. ZIP code and update the fallback link to match. The <a href="https://fairmarketrentmap.com/widget">widget configurator</a> generates a ready-made snippet for any ZIP, with a live preview.</p>
-
-  <h2>Configuration</h2>
-  <p>The widget mounts on any element matching <code>[data-fmr-widget]</code> or <code>id="fmr-widget"</code> and reads two attributes:</p>
-  <div class="tbl-wrap">
-  <table>
-    <thead><tr><th>Attribute</th><th>Required</th><th>Values</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><code>data-zip</code></td>
-        <td>Yes</td>
-        <td>5-digit ZIP code</td>
-        <td>If missing or invalid, the widget renders nothing and leaves your fallback link untouched.</td>
-      </tr>
-      <tr>
-        <td><code>data-theme</code></td>
-        <td>No</td>
-        <td><code>light</code> (default) or <code>dark</code></td>
-        <td>Any other value falls back to light.</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-  <p>That's the whole configuration surface. The card is responsive up to a maximum width of 480px, so it fits sidebars and article bodies alike. You can place multiple widgets on one page — each <code>[data-fmr-widget]</code> element renders independently, and the script tag only needs to appear once.</p>
-
-  <h2>Themes</h2>
-  <p>Both themes, live against the production API:</p>
-  <div class="demo">
-    <div class="demo-label">data-theme="light"</div>
-    <div data-fmr-widget data-zip="90011" data-theme="light">
-      <a href="https://fairmarketrentmap.com/zip/90011">Fair Market Rents for ZIP 90011 — Fair Market Rent Map</a>
-    </div>
-  </div>
-  <div class="demo">
-    <div class="demo-label">data-theme="dark"</div>
-    <div data-fmr-widget data-zip="60629" data-theme="dark">
-      <a href="https://fairmarketrentmap.com/zip/60629">Fair Market Rents for ZIP 60629 — Fair Market Rent Map</a>
-    </div>
-  </div>
-
-  <h2>How it behaves</h2>
-  <ul>
-    <li><strong>Progressive enhancement.</strong> The snippet ships a plain link to the ZIP's page. If the script is blocked, fails to load, or the data fetch fails, that link is what your visitors (and search engines) see — never a broken box.</li>
-    <li><strong>On success</strong>, the widget renders the rent card and hides the fallback link (it stays in the DOM, just not displayed).</li>
-    <li><strong>Data fetch.</strong> The widget calls the free <a href="embed-api.html">embed API</a> (<code>GET /api/embed/fmr?zip=…</code>) from the visitor's browser. Responses are cached for an hour browser-side, so repeat views don't re-fetch.</li>
-    <li><strong>No tracking.</strong> The script sets no cookies and loads no third-party resources.</li>
-  </ul>
-
-  <h2>Styling and isolation</h2>
-  <p>The widget renders into your page's normal DOM (no iframe, no shadow DOM) and protects itself from your site's CSS with a scoped <code>all: unset</code> reset plus inline styles. In practice it looks the same on almost any host page. Two caveats:</p>
-  <ul>
-    <li>Host rules marked <code>!important</code> can still override the widget's styles. If your theme aggressively styles tables with <code>!important</code>, the card may inherit some of it.</li>
-    <li>The card's colors are fixed per theme and not otherwise customizable — pick <code>light</code> or <code>dark</code> to match your page.</li>
-  </ul>
-
-  <h2>Attribution</h2>
-  <p>The rendered card carries one small "Source: HUD, via Fair Market Rent Map" credit link, and the snippet's fallback anchor serves the same purpose when the card isn't rendered. Keeping that credit visible is the only condition of free use. It's a single, honest, descriptive link — no hidden text, no keyword stuffing — consistent with Google's guidance on widget links.</p>
-
-  <h2>Need the raw data instead?</h2>
-  <p>If you want to render your own UI, call the <a href="embed-api.html">embed API</a> directly — same data, JSON over open CORS. For payment standards (90% / 110% of FMR), see the <a href="pro-api.html">Pro API</a>.</p>
-</main>
-
-<footer class="site">
-  <div class="site-inner">
-    Data: HUD Fair Market Rents, served by <a href="https://fairmarketrentmap.com">fairmarketrentmap.com</a> · <a href="https://github.com/qosss/fairmarketrentmap-docs">Docs source on GitHub</a>
-  </div>
-</footer>
-
-<script src="https://fairmarketrentmap.com/widget.js" async></script>
+<p>This page moved — continue to <a href="./#widget">Fair Market Rent Map developer docs</a>.</p>
 </body>
 </html>

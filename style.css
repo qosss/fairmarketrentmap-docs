@@ -118,6 +118,15 @@ main {
   padding: 36px 20px 64px;
 }
 
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 72px; }
+
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 48px 0;
+}
+
 h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: 22px; margin: 44px 0 12px; font-weight: 650; letter-spacing: -0.01em; }
 h3 { font-size: 17px; margin: 28px 0 8px; font-weight: 600; }

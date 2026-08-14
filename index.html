@@ -12,69 +12,310 @@
 
 <header class="site">
   <div class="site-inner">
-    <a class="brand" href="./">Fair Market Rent <em>Map</em><span class="docs-tag">Docs</span></a>
+    <a class="brand" href="#top">Fair Market Rent <em>Map</em><span class="docs-tag">Docs</span></a>
     <nav class="top">
-      <a href="./" aria-current="page">Overview</a>
-      <a href="widget.html">Widget</a>
-      <a href="embed-api.html">Embed API</a>
-      <a href="pro-api.html">Pro API</a>
-      <a href="extension.html">Extension</a>
+      <a href="#widget">Widget</a>
+      <a href="#embed-api">Embed API</a>
+      <a href="#pro-api">Pro API</a>
+      <a href="#extension">Extension</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
   <h1>Put Fair Market Rent data on your site</h1>
   <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a> — HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code, available as a drop-in widget or a JSON API.</p>
 
-  <p>Fair Market Rents (FMRs) are the rent standards HUD publishes each fiscal year. They drive Section&nbsp;8 / Housing Choice Voucher payment standards, and they're a useful market baseline for landlords, property managers, and housing researchers. Fair Market Rent Map serves this data ZIP-by-ZIP — you can explore it on the <a href="https://fairmarketrentmap.com/map">interactive FMR map</a>, or pull it into your own site with the tools documented here.</p>
+  <p>Fair Market Rents (FMRs) are the rent standards HUD publishes each fiscal year. They drive Section&nbsp;8 / Housing Choice Voucher payment standards, and they're a useful market baseline for landlords, property managers, and housing researchers. Fair Market Rent Map serves this data ZIP-by-ZIP — explore it on the <a href="https://fairmarketrentmap.com/map">interactive FMR map</a>, or pull it into your own site with the tools below. Figures update when HUD publishes a new fiscal year and again at HUD's spring revisions, so never hard-code values.</p>
 
-  <h2>Four ways to get the data</h2>
   <div class="cards">
     <div class="card">
-      <h3><a href="widget.html">Embed widget</a> <span class="badge free">Free</span></h3>
-      <p>One copy-paste snippet renders a rent table for any ZIP code. No API key, no sign-up, no build step.</p>
+      <h3><a href="#widget">Embed widget</a> <span class="badge free">Free</span></h3>
+      <p>One copy-paste snippet renders a rent table for any ZIP code. No API key, no sign-up.</p>
     </div>
     <div class="card">
-      <h3><a href="embed-api.html">Embed API</a> <span class="badge free">Free</span></h3>
+      <h3><a href="#embed-api">Embed API</a> <span class="badge free">Free</span></h3>
       <p>Keyless JSON endpoint with open CORS. Base FMR rates by bedroom count for any ZIP.</p>
     </div>
     <div class="card">
-      <h3><a href="pro-api.html">Pro API</a> <span class="badge pro">API key</span></h3>
+      <h3><a href="#pro-api">Pro API</a> <span class="badge pro">API key</span></h3>
       <p>Everything in the embed API plus 90% and 110% payment standards, for Pro subscribers.</p>
     </div>
     <div class="card">
-      <h3><a href="extension.html">Chrome extension</a> <span class="badge pro">Pro</span></h3>
+      <h3><a href="#extension">Chrome extension</a> <span class="badge pro">Pro</span></h3>
       <p>Hover any ZIP code on any website to see rents, safety, and yield in place.</p>
     </div>
   </div>
 
-  <h2>Quick start: the widget</h2>
-  <p>Paste this anywhere in your page's HTML, swap in your ZIP code, and you're done:</p>
+  <hr class="rule">
+
+  <section id="widget">
+  <h2>Embed widget <span class="badge free">Free</span></h2>
+  <p>A drop-in card showing current-year Fair Market Rents for one ZIP code. Paste this anywhere in your page's HTML and swap in your ZIP:</p>
 <pre><code>&lt;div data-fmr-widget data-zip="35004" data-theme="light"&gt;
   &lt;a href="https://fairmarketrentmap.com/zip/35004"&gt;Fair Market Rents for ZIP 35004 — Fair Market Rent Map&lt;/a&gt;
 &lt;/div&gt;
 &lt;script src="https://fairmarketrentmap.com/widget.js" async&gt;&lt;/script&gt;</code></pre>
-  <p>Prefer to click instead of type? The <a href="https://fairmarketrentmap.com/widget">widget configurator</a> generates the snippet for any ZIP and theme.</p>
+  <p>Prefer to click instead of type? The <a href="https://fairmarketrentmap.com/widget">widget configurator</a> generates the snippet for any ZIP and theme, with a live preview.</p>
 
-  <h3>Live demo</h3>
-  <p>This is the real widget, running on this page against the production API:</p>
+  <h3>Configuration</h3>
+  <p>The widget mounts on any element matching <code>[data-fmr-widget]</code> or <code>id="fmr-widget"</code> and reads two attributes — that's the whole configuration surface:</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Attribute</th><th>Required</th><th>Values</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>data-zip</code></td>
+        <td>Yes</td>
+        <td>5-digit ZIP code</td>
+        <td>If missing or invalid, the widget renders nothing and leaves your fallback link untouched.</td>
+      </tr>
+      <tr>
+        <td><code>data-theme</code></td>
+        <td>No</td>
+        <td><code>light</code> (default) or <code>dark</code></td>
+        <td>Any other value falls back to light.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The card is responsive up to a maximum width of 480px. Multiple widgets per page are fine — each element renders independently, and the script tag only needs to appear once.</p>
+
+  <h3>Live demo — both themes</h3>
+  <p>These are the real widget, running on this page against the production API:</p>
   <div class="demo">
-    <div class="demo-label">Live embed — ZIP 35004</div>
+    <div class="demo-label">data-theme="light"</div>
     <div data-fmr-widget data-zip="35004" data-theme="light">
       <a href="https://fairmarketrentmap.com/zip/35004">Fair Market Rents for ZIP 35004 — Fair Market Rent Map</a>
     </div>
   </div>
+  <div class="demo">
+    <div class="demo-label">data-theme="dark"</div>
+    <div data-fmr-widget data-zip="60629" data-theme="dark">
+      <a href="https://fairmarketrentmap.com/zip/60629">Fair Market Rents for ZIP 60629 — Fair Market Rent Map</a>
+    </div>
+  </div>
 
-  <h2>Quick start: the API</h2>
+  <h3>How it behaves</h3>
+  <ul>
+    <li><strong>Progressive enhancement.</strong> The snippet ships a plain link to the ZIP's page. If the script is blocked, fails to load, or the data fetch fails, that link is what visitors (and search engines) see — never a broken box. On success, the card renders and the fallback link is hidden (it stays in the DOM).</li>
+    <li><strong>Data fetch.</strong> The widget calls the free <a href="#embed-api">embed API</a> from the visitor's browser; responses are cached for an hour browser-side.</li>
+    <li><strong>Style isolation.</strong> It renders into your normal DOM (no iframe, no shadow DOM) protected by a scoped <code>all:&nbsp;unset</code> reset plus inline styles. Host rules marked <code>!important</code> can still win; the card's colors are fixed per theme and not otherwise customizable.</li>
+    <li><strong>No tracking.</strong> The script sets no cookies and loads no third-party resources.</li>
+  </ul>
+
+  <h3>Attribution</h3>
+  <p>The rendered card carries one small "Source: HUD, via Fair Market Rent Map" credit link, and the snippet's fallback anchor serves the same purpose when the card isn't rendered. Keeping that credit visible is the only condition of free use — a single, honest, descriptive link, consistent with Google's guidance on widget links.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="embed-api">
+  <h2>Embed API <span class="badge free">Free</span></h2>
+  <p>A keyless JSON endpoint returning current-fiscal-year Fair Market Rents for any U.S. ZIP code — the same endpoint the widget uses. No authentication, no sign-up, and CORS is open (<code>Access-Control-Allow-Origin: *</code>), so browser-side <code>fetch</code> works from any origin.</p>
+
+<pre><code>GET https://fairmarketrentmap.com/api/embed/fmr?zip={zip}</code></pre>
+
+  <h3>Response</h3>
+<pre><code>{
+  "zipCode": "35004",
+  "city": "Moody",
+  "state": "AL",
+  "hudAreaName": "Birmingham-Hoover, AL HUD Metro FMR Area",
+  "fiscalYear": 2026,
+  "rates": [
+    { "bedrooms": 0, "label": "Studio",    "base": 1230 },
+    { "bedrooms": 1, "label": "1 Bedroom", "base": 1390 },
+    { "bedrooms": 2, "label": "2 Bedroom", "base": 1520 },
+    { "bedrooms": 3, "label": "3 Bedroom", "base": 1900 },
+    { "bedrooms": 4, "label": "4 Bedroom", "base": 2160 }
+  ],
+  "attribution": {
+    "source": "HUD Small Area Fair Market Rents",
+    "url": "https://fairmarketrentmap.com/zip/35004"
+  }
+}</code></pre>
+  <p><code>rates</code> always has five entries, <code>bedrooms</code> 0–4 (Studio through 4&nbsp;Bedroom); <code>base</code> is the monthly Fair Market Rent in whole U.S. dollars. If you display the data publicly, please include the <code>attribution.url</code> link — it's how the free endpoint stays free.</p>
+
+  <div class="note">This endpoint returns base FMR rates only. For the 90% and 110% payment-standard figures (the range PHAs may set voucher payment standards within), use the <a href="#pro-api">Pro API</a> — or point readers at the ZIP's page, e.g. <a href="https://fairmarketrentmap.com/zip/35004">fairmarketrentmap.com/zip/35004</a>, which shows them free.</div>
+
+  <h3>Errors, rate limits, caching</h3>
+  <p>Errors are JSON: <code>{ "error": "…" }</code>.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Status</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><code>400</code></td><td><code>zip</code> missing or not 5 digits.</td></tr>
+      <tr><td><code>404</code></td><td>ZIP not in the current HUD dataset.</td></tr>
+      <tr><td><code>429</code></td><td>Rate limit exceeded — 100 requests per minute per IP. Includes a <code>Retry-After</code> header (seconds).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Successful responses are served with <code>Cache-Control: public, max-age=3600</code> plus a long <code>stale-while-revalidate</code> window; bulk consumers should honor these headers.</p>
+
+  <h3>Examples</h3>
 <pre><code>curl "https://fairmarketrentmap.com/api/embed/fmr?zip=35004"</code></pre>
-  <p>Returns current-fiscal-year rents for Studio through 4-bedroom units as JSON, with open CORS so you can call it straight from the browser. See the <a href="embed-api.html">embed API reference</a> for the full response shape, or the <a href="pro-api.html">Pro API reference</a> if you also need payment standards.</p>
+<pre><code>// JavaScript (browser or Node)
+const res = await fetch("https://fairmarketrentmap.com/api/embed/fmr?zip=35004");
+if (!res.ok) throw new Error(`FMR lookup failed: ${res.status}`);
+const data = await res.json();
 
-  <h2>Data source and freshness</h2>
-  <p>All figures come from HUD's published Fair Market Rents and Small Area Fair Market Rents for the current fiscal year. HUD typically revises figures in April; Fair Market Rent Map re-ingests on publication, so the widget and APIs always serve what's current. Each ZIP has a full detail page — for example <a href="https://fairmarketrentmap.com/zip/35004">ZIP 35004</a> — with payment standards, history, and area context.</p>
+const twoBr = data.rates.find(r =&gt; r.bedrooms === 2);
+console.log(`FY${data.fiscalYear} 2BR FMR for ${data.city}, ${data.state}: $${twoBr.base}`);</code></pre>
+<pre><code># Python
+import requests
 
-  <h2>Attribution</h2>
-  <p>The widget includes one visible credit link back to Fair Market Rent Map — keeping it is the only thing asked in return for free use. API responses include an <code>attribution</code> object with a ready-made source URL; if you display the data, please link back.</p>
+res = requests.get(
+    "https://fairmarketrentmap.com/api/embed/fmr",
+    params={"zip": "35004"},
+    timeout=10,
+)
+res.raise_for_status()
+data = res.json()
+
+two_br = next(r for r in data["rates"] if r["bedrooms"] == 2)
+print(f"FY{data['fiscalYear']} 2BR FMR for {data['city']}, {data['state']}: ${two_br['base']}")</code></pre>
+  </section>
+
+  <hr class="rule">
+
+  <section id="pro-api">
+  <h2>Pro API <span class="badge pro">API key</span></h2>
+  <p>The keyed API for Pro subscribers. Same FMR data as the embed API, plus the 90% and 110% payment-standard figures for every bedroom count.</p>
+
+<pre><code>GET https://fairmarketrentmap.com/api/public/fmr?zip={zip}
+x-api-key: fmr_…</code></pre>
+
+  <h3>Authentication</h3>
+  <ul>
+    <li>Pass your API key in the <code>x-api-key</code> header. Keys look like <code>fmr_</code> followed by 32 hex characters and are tied to an active Pro subscription.</li>
+    <li>Create and manage keys (up to five) from your account settings on <a href="https://fairmarketrentmap.com/map">fairmarketrentmap.com</a>. Keys stop working when the subscription lapses; requests then return <code>403</code>.</li>
+    <li>Treat keys as secrets: call the API from your server, not from public browser code. If you only need base rates client-side, the keyless <a href="#embed-api">embed API</a> covers that.</li>
+  </ul>
+
+  <h3>Response</h3>
+<pre><code>{
+  "zipCode": "35004",
+  "city": "Moody",
+  "state": "AL",
+  "hudAreaName": "Birmingham-Hoover, AL HUD Metro FMR Area",
+  "fiscalYear": 2026,
+  "rates": [
+    { "bedrooms": 0, "label": "Studio",    "base": 1230, "payment90pct": 1107, "payment110pct": 1353 },
+    { "bedrooms": 1, "label": "1 Bedroom", "base": 1390, "payment90pct": 1251, "payment110pct": 1529 },
+    { "bedrooms": 2, "label": "2 Bedroom", "base": 1520, "payment90pct": 1368, "payment110pct": 1672 },
+    { "bedrooms": 3, "label": "3 Bedroom", "base": 1900, "payment90pct": 1710, "payment110pct": 2090 },
+    { "bedrooms": 4, "label": "4 Bedroom", "base": 2160, "payment90pct": 1944, "payment110pct": 2376 }
+  ],
+  "attribution": {
+    "source": "HUD Small Area Fair Market Rents",
+    "url": "https://fairmarketrentmap.com/zip/35004"
+  }
+}</code></pre>
+  <p><code>payment90pct</code> / <code>payment110pct</code> are 90% and 110% of the FMR — the "basic range" within which public housing authorities typically set Housing Choice Voucher payment standards.</p>
+
+  <h3>Errors, rate limits, caching</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Status</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><code>401</code></td><td>No <code>x-api-key</code> header.</td></tr>
+      <tr><td><code>403</code></td><td>Key is invalid, revoked, or the Pro subscription has expired.</td></tr>
+      <tr><td><code>400</code></td><td><code>zip</code> missing or not 5 digits.</td></tr>
+      <tr><td><code>404</code></td><td>ZIP not in the current HUD dataset.</td></tr>
+      <tr><td><code>429</code></td><td>Rate limit exceeded — 100 requests per minute per IP. Includes a <code>Retry-After</code> header (seconds).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Successful responses carry <code>Cache-Control: public, max-age=86400</code>. FMR data changes at most a few times a year, so caching lookups for a day on your side is safe and recommended for bulk workloads.</p>
+
+  <h3>Examples</h3>
+<pre><code>curl -H "x-api-key: fmr_YOUR_KEY_HERE" \
+  "https://fairmarketrentmap.com/api/public/fmr?zip=35004"</code></pre>
+<pre><code>// JavaScript (server-side)
+const res = await fetch("https://fairmarketrentmap.com/api/public/fmr?zip=35004", {
+  headers: { "x-api-key": process.env.FMR_API_KEY },
+});
+if (!res.ok) throw new Error(`FMR lookup failed: ${res.status}`);
+const data = await res.json();
+
+const twoBr = data.rates.find(r =&gt; r.bedrooms === 2);
+console.log(
+  `2BR FMR: $${twoBr.base} ` +
+  `(payment standard range $${twoBr.payment90pct}–$${twoBr.payment110pct})`
+);</code></pre>
+<pre><code># Python
+import os
+import requests
+
+res = requests.get(
+    "https://fairmarketrentmap.com/api/public/fmr",
+    params={"zip": "35004"},
+    headers={"x-api-key": os.environ["FMR_API_KEY"]},
+    timeout=10,
+)
+res.raise_for_status()
+data = res.json()
+
+for rate in data["rates"]:
+    print(f"{rate['label']}: ${rate['base']} "
+          f"(90% ${rate['payment90pct']} / 110% ${rate['payment110pct']})")</code></pre>
+
+  <h3>Free vs. Pro at a glance</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th></th><th><a href="#embed-api">Embed API</a></th><th>Pro API</th></tr></thead>
+    <tbody>
+      <tr><td>Endpoint</td><td><code>/api/embed/fmr</code></td><td><code>/api/public/fmr</code></td></tr>
+      <tr><td>Auth</td><td>None</td><td><code>x-api-key</code> header</td></tr>
+      <tr><td>Base FMR by bedroom</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>90% / 110% payment standards</td><td>—</td><td>Yes</td></tr>
+      <tr><td>Intended use</td><td>Widgets, client-side lookups</td><td>Server-side integrations, tools, analysis</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>More on the on-site reference: <a href="https://fairmarketrentmap.com/api-docs">fairmarketrentmap.com/api-docs</a>.</p>
+  </section>
+
+  <hr class="rule">
+
+  <section id="extension">
+  <h2>Chrome extension <span class="badge pro">Pro</span></h2>
+  <p>Fair Market Rents on any website. With the extension installed, hovering any ZIP code — on a listing site, in a county PDF portal, in an email — shows current HUD Fair Market Rents in a hover card. Major city names written as "City, ST" work too, and each card links to the ZIP's full page for payment standards and history.</p>
+
+  <div class="note">The extension is finishing Chrome Web Store review. The install button will appear on <a href="https://fairmarketrentmap.com/extension">fairmarketrentmap.com/extension</a> as soon as the listing is live.</div>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Hover card section</th><th>Contents</th><th>Requires</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Fair Market Rents</strong></td>
+        <td>Current-year HUD SAFMR for the ZIP, Studio through 4&nbsp;Bedroom.</td>
+        <td>Pro</td>
+      </tr>
+      <tr>
+        <td><strong>Safety</strong></td>
+        <td>Crime score and letter grade with a national comparison. County-level estimate.</td>
+        <td>Pro</td>
+      </tr>
+      <tr>
+        <td><strong>Rental yield</strong></td>
+        <td>Gross yield computed from the 2BR FMR against the area's median home value.</td>
+        <td>Landlord&nbsp;Pro</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Setup, access, and privacy</h3>
+  <ul>
+    <li><strong>Three steps:</strong> install from the Chrome Web Store, click the extension icon and choose <strong>Connect</strong> (signing in to your Pro account if needed), then hover any ZIP code on any site.</li>
+    <li><strong>Pro required.</strong> The extension is part of <a href="https://fairmarketrentmap.com/map">Fair Market Rent Map Pro</a> and stays completely inactive until connected — it detects nothing and sends nothing while disconnected. The yield section additionally requires Landlord Pro.</li>
+    <li><strong>No API key to copy.</strong> Connecting hands the extension its own credential tied to your account; revoke the "Chrome Extension" key from your account page at any time to cut access immediately. The extension's data endpoints are <em>not a public API</em> — for programmatic access use the <a href="#embed-api">embed API</a> or <a href="#pro-api">Pro API</a>.</li>
+    <li><strong>Privacy.</strong> The extension talks only to fairmarketrentmap.com. ZIP codes found on a page are sent there to fetch rent data, and nothing else leaves your browser — no page content, no URLs, no browsing history. Detection happens locally against a bundled index of valid ZIP codes.</li>
+  </ul>
+  </section>
 </main>
 
 <footer class="site">
