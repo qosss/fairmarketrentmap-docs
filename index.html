@@ -191,6 +191,7 @@ x-api-key: fmr_…</code></pre>
     <li>Pass your API key in the <code>x-api-key</code> header. Keys look like <code>fmr_</code> followed by 32 hex characters and are tied to an active Pro subscription.</li>
     <li>Create and manage keys (up to five) from your account settings on <a href="https://fairmarketrentmap.com/map">fairmarketrentmap.com</a>. Keys stop working when the subscription lapses; requests then return <code>403</code>.</li>
     <li>Treat keys as secrets: call the API from your server, not from public browser code. If you only need base rates client-side, the keyless <a href="#embed-api">embed API</a> covers that.</li>
+    <li>During the 7-day free trial, an account can look up 100 ZIPs per day across all of its keys. Past that, requests return <code>429</code> until the count resets at 00:00&nbsp;UTC. Paid subscriptions have no daily limit.</li>
   </ul>
 
   <h3>Response</h3>
@@ -223,11 +224,11 @@ x-api-key: fmr_…</code></pre>
       <tr><td><code>403</code></td><td>Key is invalid, revoked, or the Pro subscription has expired.</td></tr>
       <tr><td><code>400</code></td><td><code>zip</code> missing or not 5 digits.</td></tr>
       <tr><td><code>404</code></td><td>ZIP not in the current HUD dataset.</td></tr>
-      <tr><td><code>429</code></td><td>Rate limit exceeded — 100 requests per minute per IP. Includes a <code>Retry-After</code> header (seconds).</td></tr>
+      <tr><td><code>429</code></td><td>Rate limit exceeded (100 requests per minute per IP), or a free-trial account has used its 100 ZIPs for the day. Includes a <code>Retry-After</code> header (seconds).</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Successful responses carry <code>Cache-Control: public, max-age=86400</code>. FMR data changes at most a few times a year, so caching lookups for a day on your side is safe and recommended for bulk workloads.</p>
+  <p>Successful responses carry <code>Cache-Control: private, max-age=3600</code>. FMR data changes at most a few times a year, so caching lookups for a day on your side is safe and recommended for bulk workloads.</p>
 
   <h3>Examples</h3>
 <pre><code>curl -H "x-api-key: fmr_YOUR_KEY_HERE" \
