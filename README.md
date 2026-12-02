@@ -1,12 +1,14 @@
 # Fair Market Rent Map — Developer Docs
 
-Documentation for embedding [Fair Market Rent Map](https://fairmarketrentmap.com) data — HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code — on your own site.
+Developer documentation for [Fair Market Rent Map](https://fairmarketrentmap.com), a research and deal-analysis site for Section 8 landlords and investors. This repo covers its developer tools: HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code as an embed widget or a JSON API, and the Chrome extension.
+
+On the site itself, Pro adds payment standards, rent history back to FY2000 (ZIP level from FY2019), safety scores, owner costs and a portfolio tracker, and Landlord Pro adds voucher demand by ZIP, a deal calculator for cash flow, cap rate and cash-on-cash return, saved deals and a printable investor report. Renters with a voucher look up every ZIP's rents free. See [what each plan includes](https://fairmarketrentmap.com/pricing).
 
 **Read the docs: https://qosss.github.io/fairmarketrentmap-docs/**
 
 - [Embed widget](https://qosss.github.io/fairmarketrentmap-docs/#widget) — free drop-in rent card, no API key
 - [Embed API](https://qosss.github.io/fairmarketrentmap-docs/#embed-api) — free keyless JSON endpoint with open CORS
 - [Pro API](https://qosss.github.io/fairmarketrentmap-docs/#pro-api) — keyed API with 90%/110% payment standards
-- [Chrome extension](https://qosss.github.io/fairmarketrentmap-docs/#extension) — FMR, safety, and yield on hover, anywhere on the web
+- [Chrome extension](https://qosss.github.io/fairmarketrentmap-docs/#extension) — FMR and safety on hover, anywhere on the web (gross yield with Landlord Pro)
 
 Try the widget configurator at [fairmarketrentmap.com/widget](https://fairmarketrentmap.com/widget).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fair Market Rent Map — Developer Docs</title>
-<meta name="description" content="Embed HUD Fair Market Rent data on your own site. Documentation for the free Fair Market Rent Map widget, the keyless embed API, the Pro API, and the Chrome extension.">
+<meta name="description" content="Developer docs for Fair Market Rent Map, a Section 8 rent research and deal-analysis site: the free FMR widget, the keyless embed API, the Pro API and the Chrome extension.">
 <link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,9 @@
 
 <main id="top">
   <h1>Put Fair Market Rent data on your site</h1>
-  <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a> — HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code, available as a drop-in widget or a JSON API.</p>
+  <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a>, a research and deal-analysis site for Section&nbsp;8 landlords and investors. These pages cover its developer tools: HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code as a drop-in widget or a JSON API, and the Chrome extension.</p>
+
+  <p>On the site itself, Pro adds payment standards, rent history back to FY2000 (ZIP level from FY2019), safety scores, owner costs, ZIP compare and a <a href="https://fairmarketrentmap.com/portfolio">portfolio tracker</a> that checks each rental against the current FMR. Landlord Pro adds voucher demand by ZIP, a <a href="https://fairmarketrentmap.com/calculator">deal calculator</a> for cash flow, cap rate and cash-on-cash return, saved deals and a printable investor report. Renters with a voucher can look up every ZIP's rents free. <a href="https://fairmarketrentmap.com/pricing">See what each plan includes</a>.</p>
 
   <p>Fair Market Rents (FMRs) are the rent standards HUD publishes each fiscal year. They drive Section&nbsp;8 / Housing Choice Voucher payment standards, and they're a useful market baseline for landlords, property managers, and housing researchers. Fair Market Rent Map serves this data ZIP-by-ZIP — explore it on the <a href="https://fairmarketrentmap.com/map">interactive FMR map</a>, or pull it into your own site with the tools below. Figures update when HUD publishes a new fiscal year and again at HUD's spring revisions, so never hard-code values.</p>
 
@@ -43,7 +45,7 @@
     </div>
     <div class="card">
       <h3><a href="#extension">Chrome extension</a> <span class="badge pro">Pro</span></h3>
-      <p>Hover any ZIP code on any website to see rents, safety, and yield in place.</p>
+      <p>Hover any ZIP code on any website to see rents and safety in place, plus gross yield with Landlord Pro.</p>
     </div>
   </div>
 
@@ -297,7 +299,7 @@ for rate in data["rates"]:
       </tr>
       <tr>
         <td><strong>Safety</strong></td>
-        <td>Crime score and letter grade with a national comparison. County-level estimate.</td>
+        <td>Crime score and letter grade. County-level estimate.</td>
         <td>Pro</td>
       </tr>
       <tr>
