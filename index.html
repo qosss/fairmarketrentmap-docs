@@ -6,6 +6,12 @@
 <title>Fair Market Rent Map — Developer Docs</title>
 <meta name="description" content="Developer docs for Fair Market Rent Map, a Section 8 rent research and deal-analysis site: the free FMR widget, the keyless embed API, the Pro API and the Chrome extension.">
 <link rel="canonical" href="https://qosss.github.io/fairmarketrentmap-docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fair Market Rent Map">
+<meta property="og:title" content="Fair Market Rent Map — Developer Docs">
+<meta property="og:description" content="Developer docs for Fair Market Rent Map, a Section 8 rent research and deal-analysis site: the free FMR widget, the keyless embed API, the Pro API and the Chrome extension.">
+<meta property="og:url" content="https://qosss.github.io/fairmarketrentmap-docs/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://qosss.github.io/fairmarketrentmap-docs/","url":"https://qosss.github.io/fairmarketrentmap-docs/","name":"Fair Market Rent Map — Developer Docs","description":"Developer docs for Fair Market Rent Map, a Section 8 rent research and deal-analysis site: the free FMR widget, the keyless embed API, the Pro API and the Chrome extension.","publisher":{"@type":"Organization","@id":"https://fairmarketrentmap.com/#organization","name":"Fair Market Rent Map","url":"https://fairmarketrentmap.com"}}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,7 +30,7 @@
 
 <main id="top">
   <h1>Put Fair Market Rent data on your site</h1>
-  <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a>, a research and deal-analysis site for Section&nbsp;8 landlords and investors. These pages cover its developer tools: HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code as a drop-in widget or a JSON API, and the Chrome extension.</p>
+  <p class="lead">Developer documentation for <a href="https://fairmarketrentmap.com">Fair Market Rent Map</a>, a research and deal-analysis site for Section&nbsp;8 rentals: free rent lookups for voucher holders, and paid tools for landlords and investors. These pages cover its developer tools: HUD Fair Market Rents and Small Area FMRs for every U.S. ZIP code as a drop-in widget or a JSON API, and the Chrome extension.</p>
 
   <p>On the site itself, every ZIP code, county and state has a free <a href="https://fairmarketrentmap.com/browse">rent page</a>, and renters with a voucher can look up every ZIP's rents free. Pro adds payment standards, rent history back to FY2000 (ZIP level from FY2019), safety scores, owner costs, ZIP compare and a portfolio tracker that checks each rental against the current FMR. Landlord Pro adds voucher demand by ZIP, a <a href="https://fairmarketrentmap.com/calculator">deal calculator</a> for cash flow, cap rate and cash-on-cash return, saved deals and a printable investor report. A one-time <a href="https://fairmarketrentmap.com/course">course</a> walks through a first Section&nbsp;8 rental, from choosing a ZIP to the first housing assistance payment. <a href="https://fairmarketrentmap.com/pricing">See what each plan includes</a>.</p>
 
@@ -286,9 +292,9 @@ for rate in data["rates"]:
 
   <section id="extension">
   <h2>Chrome extension <span class="badge pro">Pro</span></h2>
-  <p>Fair Market Rents on any website. With the extension installed, hovering any ZIP code — on a listing site, in a county PDF portal, in an email — shows current HUD Fair Market Rents in a hover card. Major city names work too, written "City, ST" or, for multi-word names such as Los Angeles, on their own. Each card links to the ZIP's full page for payment standards and history.</p>
+  <p>Fair Market Rents on any website. With the extension installed, hovering any ZIP code — on a listing site, in a county PDF portal, in an email — shows current HUD Fair Market Rents in a hover card. Major city names work too, written "City, ST" or, for multi-word names such as Los Angeles, on their own. Each ZIP card links to the ZIP's full page for payment standards and history, and each city card to the city's page.</p>
 
-  <p>The extension is one part of Fair Market Rent Map. On the site, Pro adds rent history, owner costs and a portfolio tracker, and Landlord Pro adds voucher demand and a deal calculator for cash flow, cap rate and cash-on-cash return. <a href="https://fairmarketrentmap.com/pricing">See what each plan includes</a>.</p>
+  <p>The extension is one part of Fair Market Rent Map. On the site, Pro also includes rent history, owner costs and a portfolio tracker, and Landlord Pro adds voucher demand and a deal calculator for cash flow, cap rate and cash-on-cash return. <a href="https://fairmarketrentmap.com/pricing">See what each plan includes</a>.</p>
 
   <div class="note">Install it from the <a href="https://chromewebstore.google.com/detail/fair-market-rent-map/ahaiopcajfjglajdcimgggnjajcdkfnj">Chrome Web Store</a>, or start from <a href="https://fairmarketrentmap.com/extension">fairmarketrentmap.com/extension</a> for the full setup walkthrough.</div>
 
